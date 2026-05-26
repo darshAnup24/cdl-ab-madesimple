@@ -28,12 +28,19 @@ bison --version
 
 ## How to Compile and Run Programs
 
+### Compile Lex and Run only lex file
+
+```bash
+lex file.l
+gcc lex.yy.c 
+./a.out
+```
 ### Compile Lex and Yacc files together:
 
 ```bash
 lex file.l
 yacc -d file.y
-gcc lex.yy.c y.tab.c -ll -o a.out
+gcc lex.yy.c y.tab.c -ll
 ./a.out
 ```
 
