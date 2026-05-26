@@ -26,76 +26,41 @@ flex --version
 bison --version
 ```
 
-## How to Compile and Run Lex Files
+## How to Compile and Run Programs
 
-### Compiling a Lex file:
-
-```bash
-# Generate C code from lex file
-flex filename.l
-
-# Compile the generated C code
-gcc lex.yy.c -o output
-
-# Run the program
-./output
-```
-
-### Example:
-```bash
-flex 1a.l
-gcc lex.yy.c -o lexer
-./lexer
-```
-
-## How to Compile and Run Yacc Files
-
-### Compiling a Yacc file:
+### Compile Lex and Yacc files together:
 
 ```bash
-# Generate C code from yacc file
-bison -d filename.y
-
-# Compile the generated C code with lex
-gcc y.tab.c -o output
-
-# Run the program
-./output
+lex file.l
+yacc -d file.y
+gcc lex.yy.c y.tab.c -ll -o a.out
+./a.out
 ```
 
-### Example:
-```bash
-bison -d 1b.y
-gcc y.tab.c -o parser
-./parser
-```
-
-## How to Compile Combined Lex and Yacc Programs
-
-For programs that use both Lex and Yacc:
+### Example with specific files:
 
 ```bash
-# Generate Yacc C code
-bison -d filename.y
-
-# Generate Lex C code
-flex filename.l
-
-# Compile together
-gcc y.tab.c lex.yy.c -o output
-
-# Run
-./output
+lex 1a.l
+yacc -d 1b.y
+gcc lex.yy.c y.tab.c -ll -o a.out
+./a.out
 ```
+
+### Command breakdown:
+
+- `lex file.l` - Generate lexer C code from lex file
+- `yacc -d file.y` - Generate parser C code from yacc file (with header file)
+- `gcc lex.yy.c y.tab.c -ll -o a.out` - Compile both generated files with lex library
+- `./a.out` - Run the compiled executable
 
 ## Quick Reference
 
 | Command | Purpose |
 |---------|---------|
-| `flex file.l` | Generate lexer from lex file |
-| `bison -d file.y` | Generate parser from yacc file |
-| `gcc -o output file1.c file2.c` | Compile C files |
-| `./output` | Run compiled program |
+| `lex file.l` | Generate lexer C code from lex file |
+| `yacc -d file.y` | Generate parser C code with header file |
+| `gcc lex.yy.c y.tab.c -ll -o a.out` | Compile both lex and yacc output |
+| `./a.out` | Run the compiled program |
 
 ## Cleaning Up
 
